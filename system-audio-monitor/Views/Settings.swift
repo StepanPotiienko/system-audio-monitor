@@ -8,11 +8,16 @@
 import SwiftUI
 
 struct Settings: View {
+    @State var automaticUpdates: Bool = true
+
     var body: some View {
-        Text(/*@START_MENU_TOKEN@*/"Hello, World!"/*@END_MENU_TOKEN@*/)
+        LazyVStack(alignment: .leading, spacing: 12) {
+            Toggle("Automatic updates", isOn: $automaticUpdates).toggleStyle(.checkbox)
+        }
+        .padding()
     }
 }
 
 #Preview {
-    Settings()
+    Settings(automaticUpdates: true)
 }
